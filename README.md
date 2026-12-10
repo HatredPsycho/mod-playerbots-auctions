@@ -140,15 +140,12 @@ stands aside.
 ## Requirements
 
 - AzerothCore with **mod-playerbots** installed (this module does not build without it)
-- Nine small changes to mod-playerbots, in `patches/mod-playerbots`, and one to the core, in `patches/core`:
-  - **keep-bags-on-refresh.patch** - mod-playerbots empties the bags of every random bot every 10 to 40
-    minutes and after every death. With that the bots never have anything to sell. The patch keeps the bags
-    and only renews food, drink and potions.
-  - **scaled-item-lookup.patch** - since CoA core #6403 a bot that loots a level-scaled item ends the
-    server. Not needed any more once mod-playerbots has the fix.
-  - **gather-on-slopes.patch** - mod-playerbots ignores every vein and herb more than 3.5 yards above or
-    below the bot. Veins are in hillsides, so miners never mined. With the patch the height may grow with
-    the distance (half a yard per yard, 25 at most).
+- Eight small changes to mod-playerbots, in `patches/mod-playerbots`, and one to the core, in `patches/core`
+  (that the bots keep their bags and gather on slopes, mod-playerbots does itself now; AFK Realm sets
+  `AiPlayerbot.RefreshClearsInventory = 0`):
+  - **loot-filter.patch** - random bots picked up every grey item, every food and drink and every configured kind
+    of junk, so their bags filled with vendor trash. The filter keeps those items on the corpse; quest items and
+    the always-loot list still pass.
   - **gather-farther.patch** - mod-playerbots only gathers what lies within the distance a bot walks for a
     corpse. With the patch a gatherer goes for every vein and herb in sight.
   - **quiet-wts.patch** - mod-playerbots lets every bot that hears `WTS [item]` whisper "I'll buy ... for ...",

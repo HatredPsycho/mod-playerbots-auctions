@@ -928,9 +928,9 @@ namespace
                         (vein ? sawVein : sawHerb) = true;
                         ++count.nodes;
                         bool const close = bot->GetDistance(go) <= reach;
-                        // The rule of patches/mod-playerbots/gather-on-slopes.patch.
+                        // mod-playerbots' own rule (CoaLootRules.h, LootHeightReachable).
                         bool const level = std::fabs(go->GetPositionZ() - bot->GetPositionZ()) <=
-                            std::min(25.0f, INTERACTION_DISTANCE - 2.0f + 0.5f * bot->GetExactDist2d(go));
+                            std::max(3.5f, bot->GetExactDist2d(go));
                         bool const skilled = bot->GetSkillValue(vein ? SKILL_MINING : SKILL_HERBALISM) >= std::max<uint32>(1, lock->Skill[i]);
                         if (close) ++count.close;
                         if (level) ++count.level;
